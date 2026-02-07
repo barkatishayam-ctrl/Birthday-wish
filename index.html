@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Suhani 🎉</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#05070f;
+  --card:rgba(255,255,255,0.08);
+  --glass:rgba(255,255,255,0.12);
+  --pink:#ff6ec7;
+  --purple:#8f7cff;
+  --text:#eaeaff;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins',sans-serif;
+}
+
+body{
+  background:radial-gradient(circle at top,var(--purple),var(--bg));
+  min-height:100vh;
+  color:var(--text);
+  overflow:hidden;
+}
+
+/* Center Screens */
+.screen{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:opacity 1s ease, transform 1s ease;
+}
+
+.hidden{
+  opacity:0;
+  pointer-events:none;
+  transform:scale(1.05);
+}
+
+/* Glass Card */
+.card{
+  background:linear-gradient(145deg,var(--glass),transparent);
+  backdrop-filter:blur(18px);
+  border-radius:24px;
+  padding:40px;
+  max-width:420px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 20px 60px rgba(0,0,0,0.6);
+}
+
+/* Password Screen */
+.card h1{
+  font-size:1.8rem;
+  margin-bottom:10px;
+}
+.card p{
+  font-size:0.95rem;
+  opacity:0.85;
+}
+
+input{
+  width:100%;
+  margin-top:25px;
+  padding:14px;
+  border-radius:14px;
+  border:none;
+  outline:none;
+  background:rgba(255,255,255,0.15);
+  color:white;
+  font-size:1rem;
+  text-align:center;
+}
+
+button{
+  margin-top:20px;
+  padding:14px;
+  width:100%;
+  border:none;
+  border-radius:14px;
+  font-size:1rem;
+  font-weight:600;
+  background:linear-gradient(135deg,var(--pink),var(--purple));
+  color:white;
+  cursor:pointer;
+  transition:transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+button:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(255,110,199,0.4);
+}
+
+/* Journey Screens */
+.slide{
+  animation:fadeUp 1.4s ease forwards;
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(30px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+  font-size:2rem;
+  margin-bottom:15px;
+}
+
+.big-heart{
+  font-size:4rem;
+  margin:20px 0;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.15);}
+}
+
+/* Final Screen */
+.final{
+  background:radial-gradient(circle at center,#ff6ec7,#6b5cff,#05070f);
+}
+
+.final h1{
+  font-size:2.5rem;
+}
+
+.final p{
+  font-size:1.1rem;
+  margin-top:15px;
+}
+
+/* Floating Hearts */
+.heart{
+  position:absolute;
+  bottom:-50px;
+  font-size:1.2rem;
+  animation:float 8s linear infinite;
+  opacity:0.7;
+}
+
+@keyframes float{
+  to{
+    transform:translateY(-120vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Password Screen -->
+<div class="screen" id="lock">
+  <div class="card">
+    <h1>🔒 Private Surprise</h1>
+    <p>This page is locked for someone special</p>
+    <input type="password" id="password" placeholder="Enter the secret word">
+    <button onclick="unlock()">Unlock 💖</button>
+  </div>
+</div>
+
+<!-- Slide 1 -->
+<div class="screen hidden" id="s1">
+  <div class="card slide">
+    <h2>Hey Suhani ✨</h2>
+    <p>Today isn’t just another date… it’s the day the world got a little brighter.</p>
+    <div class="big-heart">💗</div>
+    <button onclick="next('s1','s2')">Continue</button>
+  </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="screen hidden" id="s2">
+  <div class="card slide">
+    <h2>You’re Special 🌸</h2>
+    <p>Your smile, your kindness, your vibe — everything about you feels rare and real.</p>
+    <div class="big-heart">✨</div>
+    <button onclick="next('s2','s3')">Next</button>
+  </div>
+</div>
+
+<!-- Slide 3 -->
+<div class="screen hidden" id="s3">
+  <div class="card slide">
+    <h2>One Wish 🎂</h2>
+    <p>May this year give you happiness that stays, dreams that come true, and moments you never forget.</p>
+    <div class="big-heart">🎉</div>
+    <button onclick="next('s3','final')">Final Surprise</button>
+  </div>
+</div>
+
+<!-- Final -->
+<div class="screen hidden final" id="final">
+  <div class="card slide">
+    <h1>Happy Birthday Suhani 💖</h1>
+    <p>You matter more than words can explain.<br>Always stay this amazing.</p>
+    <div class="big-heart">🎂💫</div>
+  </div>
+</div>
+
+<script>
+function unlock(){
+  const pass=document.getElementById("password").value;
+  if(pass==="Panda"){
+    next('lock','s1');
+    hearts();
+  }else{
+    alert("Wrong password 🐼");
+  }
+}
+
+function next(current,next){
+  document.getElementById(current).classList.add("hidden");
+  document.getElementById(next).classList.remove("hidden");
+}
+
+function hearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    h.style.fontSize=(Math.random()*20+14)+"px";
+    h.style.animationDuration=(Math.random()*4+6)+"s";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),9000);
+  },600);
+}
+</script>
+
+</body>
+</html>
